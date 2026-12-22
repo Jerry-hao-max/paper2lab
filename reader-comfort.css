@@ -1,0 +1,118 @@
+/* Paper2Lab reading layer. No global theme or data-model changes. */
+:root {
+  --reader-ink: #24342d;
+  --reader-muted: #495f55;
+  --reader-surface: #f1f5f0;
+  --reader-divider: #dce6df;
+  --reader-accent: #1b5e46;
+  --measure: 69ch;
+}
+#list {background:#f8faf8}
+.listHeader {background:#fbfdfb}
+#items {padding-top:12px}
+.paper strong {line-height:1.58}
+.paper .journal,.rowMeta {color:var(--reader-muted)}
+.paper.current {border-color:#b7d7c7}
+#reader {background:white;scroll-padding-top:80px}
+#document {max-width:1120px;padding-block-start:clamp(24px,3.5vw,48px)}
+#document .tag {flex-wrap:wrap;row-gap:6px;margin-bottom:16px}
+#document h2 {font-size:clamp(1.65rem,2.35vw,2.45rem);line-height:1.4;letter-spacing:-.025em;max-inline-size:34em}
+#document .english {font:400 clamp(1rem,1.15vw,1.16rem)/1.55 Georgia,"Times New Roman",serif;color:var(--reader-muted);margin-top:9px;max-inline-size:var(--measure)}
+#document .metadata {color:var(--reader-muted);line-height:1.65;margin-block:14px 24px;font-size:.875rem}
+#document .tabs {display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:24px}
+#document .tabs button {min-height:44px;color:var(--reader-muted)}
+#document .tabs button.on {color:var(--reader-accent)}
+#document .tabs button:focus-visible,.readerMore summary:focus-visible {outline:2px solid var(--reader-accent);outline-offset:2px}
+#document #body {color:var(--reader-ink)}
+#document .gist {background:#edf5ef;padding:17px clamp(14px,2vw,23px);border:1px solid #d9e7db}
+#document .gist p,#document .detail p,#document .terms dd,#document .quote p {max-inline-size:var(--measure);font-size:1rem;line-height:1.85}
+#document .detail {border-top:1px solid var(--reader-divider);padding-top:15px}
+#document .detail h3 {line-height:1.45}
+#document .sectiontitle:before {display:none}
+#document .originalText,#document .pairBody p {font-family:Georgia,"Noto Serif","Times New Roman","Songti SC","Microsoft YaHei",serif;font-size:clamp(1rem,1.2vw,1.13rem);line-height:1.8;max-inline-size:var(--measure);text-wrap:pretty}
+#document .pairBody .translated {font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9;border-left:none;background:transparent;padding-inline:0}
+#document .pair {margin-block:14px 24px;padding:clamp(12px,2vw,20px);border:1px solid var(--reader-divider);border-radius:10px;background:#fff}
+#document .pairBody {gap:20px}
+#document .pairBody p {margin:0;padding:12px 0 0;min-width:0}
+#document .pairBody p:before {display:block;font:650 .875rem/1.4 system-ui,"Microsoft YaHei",sans-serif;color:var(--reader-muted);margin-bottom:7px}
+#document .pairBody p:first-child:before {content:"原文"}
+#document .pairBody .translated:before {content:"译文"}
+#document .pairBody .translated {border-top:1px solid var(--reader-divider);margin-top:10px}
+@container (min-width:580px) {
+  #document .columns .pairBody .translated {border-top:0;border-left:1px solid var(--reader-divider);margin:0;padding-left:18px}
+}
+#document .place {gap:6px}
+#document .place span {flex:1 1 105px;color:var(--reader-muted)}
+#document .place button {min-height:40px;border:1px solid transparent}
+#document .place button:hover {border-color:var(--reader-divider)}
+#document .located {border-color:#7fac94;background:#f2f8f4;box-shadow:inset 3px 0 #4c927b}
+#document .note {font-size:1rem}
+.readerTop {gap:8px}
+.readerTop .tools {gap:8px;flex-shrink:0}
+.readerTop #original {background:#f1f7f2;border-color:#c7dbcf;min-height:38px;white-space:nowrap}
+.readerTop #focus {width:40px;min-height:40px;border-radius:7px}
+.readerTop #focus:hover,.readerTop #focus[aria-pressed=true] {background:var(--reader-surface)}
+.readerMore {position:relative}
+.readerMore summary {list-style:none;display:grid;place-items:center;min-height:40px;min-width:44px;border-radius:7px;padding:0 8px;color:var(--reader-muted);cursor:pointer}
+.readerMore summary::-webkit-details-marker {display:none}
+.readerMore[open] summary,.readerMore summary:hover {background:var(--reader-surface)}
+.readerMoreActions {position:absolute;inset:calc(100% + 6px) 0 auto auto;min-width:156px;background:#fff;border-radius:9px;border:1px solid #ccdbd0;box-shadow:0 6px 20px #0f31221f;padding:5px}
+.readerTop .readerMoreActions button {width:100%;justify-content:flex-start;gap:9px;min-height:40px;padding:6px 10px;text-align:left;white-space:nowrap;border-radius:6px}
+.readerTop .readerMoreActions button span {display:inline}
+.readerTop .readerMoreActions button:hover {background:var(--reader-surface)}
+@media(max-width:710px) {
+  #reader {scroll-padding-top:68px}
+  #document {padding-inline:16px}
+  #document h2 {font-size:clamp(1.5rem,6vw,2rem)}
+  #document .tabs {justify-content:flex-start;gap:3px 12px}
+  #document .tabs button {min-height:44px}
+  #document .metadata {margin-bottom:15px}
+  .readerTop {padding-inline:12px}
+  .readerTop #back {margin-right:0;justify-content:center;align-items:center;min-width:38px;min-height:40px}
+}
+@media(max-width:400px) {
+  .readerTop .crumb {margin-right:0}
+  .readerTop .tools {gap:4px}
+  #document .tabs button {font-size:.875rem;padding:8px 2px}
+}
+
+
+.writing-evidence {margin-block:24px}
+.writing-evidence header,.writing-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.writing-evidence header .sectiontitle{margin:0;margin-right:auto}
+.writing-evidence p,.writing-evidence label,.writing-evidence textarea{line-height:1.65;font-size:1rem}
+.writing-evidence p{margin:6px 0;color:var(--reader-muted)}
+.writing-row{padding:16px;border:1px solid var(--reader-divider);border-radius:10px;margin-block:14px;overflow-wrap:anywhere}
+.writing-row strong{display:block;line-height:1.5}
+.writing-status{display:inline-block;background:#edf5ef;color:var(--reader-accent);padding:3px 8px;margin-bottom:8px;border-radius:4px;font-size:.875rem}
+.writing-row blockquote{font:1rem/1.8 Georgia,"Microsoft YaHei",serif;border-left:3px solid #8ab7a1;margin:10px 0;padding:8px 12px;background:#f6faf7;white-space:pre-wrap;max-width:69ch}
+.writing-evidence label{display:block;margin-top:12px}
+.writing-evidence textarea{display:block;box-sizing:border-box;width:100%;resize:vertical;background:#fbfdfb;border:1px solid #a0baac;padding:8px;border-radius:6px;min-height:52px;margin-bottom:8px}
+.writing-evidence button{min-height:40px;padding:6px 11px;border:1px solid #b8cfc1;color:var(--reader-accent);border-radius:7px}
+.writing-evidence button:hover{background:#ecf5ef}
+.writing-evidence small{color:var(--reader-muted)}
+.audit .writing-callout{margin:0 0 14px}
+.audit .writing-callout button,.sourceAction.writing-callout{min-height:42px}
+
+.compare .criteria{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px;margin-bottom:16px}
+.compare .criteria label{min-width:0}
+.compare .criteria :is(input,select){display:block;width:100%;min-height:44px;box-sizing:border-box;background:white;color:inherit;border:1px solid #98b5a6;border-radius:7px;padding:6px;font:inherit}
+.compare input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#286f58}
+.compare .writing-row label{cursor:pointer;margin:0 0 8px;color:var(--reader-accent)}
+.compare .purpose{white-space:pre-wrap;background:#f4f7f5;padding:8px}
+.compare button,#compareWriting{min-height:44px;white-space:normal;max-width:100%}
+.compare [data-selected],#compareWriting{background:#24664f;color:white}
+.compare button:disabled{opacity:.55;cursor:default}
+.compare .nearby{border-block:1px solid var(--reader-divider);margin:10px 0}
+.compare .nearby summary{cursor:pointer;line-height:24px;padding-block:10px;color:var(--reader-accent);font-weight:600}
+.compare .nearby strong{font-size:.875rem;margin-top:12px}
+.compare .nearby p{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:12px}
+.compare [data-review][aria-pressed=true]{background:#e3f2ec;border-color:#24664f}
+#resumeCard{margin:0 10px 8px;padding:10px 12px 4px;border-radius:10px;background:#eaf4ef;color:#204e40}
+#resumeCard strong,#resumeCard small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#resumeCard strong{font-size:14px}
+#resumeCard small{margin-top:4px;color:#45675b}
+#resumeCard div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#resumeCard button{font-size:13px;min-height:42px;color:#285849;padding:0 5px}
+#resumeCard #resumeRead{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#resumeCard #dismissRead{color:#586c64;font-size:12px}

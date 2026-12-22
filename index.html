@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(new URLSearchParams(location.search).has("lab"))location.replace("lab/"+location.search);</script>
+<title>PaperLab · 论文工作台</title>
+<link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="study.css">
+<link rel="stylesheet" href="reader-comfort.css">
+<link rel=icon href=data:,></head>
+<body>
+<aside id="rail">
+ <div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 8 18 14V35L3 28Z" fill="#448c78"/><path d="M21 14 37 7V28L21 35Z" fill="#13634e"/><path d="M19 11C11 10 11 5 11 1Q20 2 19 11M22 10Q21 2 31 0Q31 8 22 10" fill="#82a271"/></svg>PaperLab</div>
+ <button id="import" class="primary"><i data-icon="plus"></i>导入论文</button>
+ <nav aria-label="文献导航" id="nav"></nav>
+ <div class="topicsTitle">订阅主题<button id="newTopic" title="添加订阅" aria-label="添加订阅"><i data-icon="plus"></i></button></div>
+ <div id="topics"></div>
+ <div class="railbottom">
+  <a href="lab/" class="navlink"><i data-icon="lab"></i>交互实验室<i data-icon="out"></i></a>
+  <a class="navlink" id="bundle" href="downloads/PaperLab-Reader.zip" download><i data-icon="download"></i>下载工作台</a>
+  <button id="settings" class="navlink"><i data-icon="tune"></i>收取设置</button>
+ </div>
+</aside>
+<div class="shade" id="shade" hidden></div>
+<section id="list" aria-label="论文列表">
+ <div class="listHeader">
+  <div class="heading"><button id="menu" aria-label="打开侧栏"><i data-icon="menu"></i></button><h1 id="folder"></h1><span id="count"></span><button id="sync" title="立即收取" aria-label="立即收取"><i data-icon="refresh"></i></button></div>
+  <label class="search"><i data-icon="search"></i><input id="search" type="search" autocomplete="off" placeholder="搜索全文、译文或作者" aria-label="搜索全文、译文或作者"><kbd>/</kbd></label>
+  <div class="filters"><button id="all">全部</button><button id="unread">未读</button><label class="sort"><i data-icon="sort"></i><select id="sort" aria-label="论文排序"><option value="added">收取时间</option><option value="year">发表年份</option></select></label></div>
+  <div id="syncState" role="status" hidden></div>
+ </div>
+ <aside id="resumeCard" hidden aria-label="上次精读"></aside>
+ <div id="items"></div>
+</section>
+<main id="reader">
+ <header class="readerTop"><button id="back" aria-label="返回列表"><i data-icon="back"></i></button><div class="crumb"><i data-icon="file"></i><span id="crumbTopic"></span></div>
+ <div class="tools"><button id="focus" aria-label="专注阅读" aria-pressed="false" title="专注阅读"><i data-icon="focus"></i></button><a id="original" target="_blank" rel="noopener noreferrer">查看原文<i data-icon="out"></i></a><details id="readerMore" class="readerMore"><summary>更多</summary><div class="readerMoreActions"><button id="favorite" aria-label="收藏" title="收藏"><i data-icon="bookmark"></i><span id="favoriteText">收藏论文</span></button><button id="download" aria-label="转换导出" title="转换导出"><i data-icon="download"></i><span>转换导出</span></button></div></details></div></header>
+ <article id="document"></article>
+</main>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="library.js"></script><script src="figures.js"></script><script src="analysis.js"></script><script src="local-language.js"></script><script src="vendor/fflate.index.js"></script><script src="documents.js"></script><script src="study.js"></script><script src="review.js"></script><script src="sample-translations.js"></script><script src="translation.js"></script><script src="evidence-audit.js"></script><script src="writing-evidence.js"></script><script src="workspace.js"></script>
+</body></html>
